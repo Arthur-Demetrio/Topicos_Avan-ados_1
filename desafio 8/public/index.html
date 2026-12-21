@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portal Acadêmico"
+    />
+    <title>Portal Acadêmico</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <p class="eyebrow">IFRN - Campus Natal Central · DIATINF</p>
+        <h1>Portal Acadêmico</h1>
+      </div>
+    </header>
+
+    <main class="container">
+      <p id="status-portal" class="status" role="status" aria-live="polite" tabindex="-1"></p>
+
+      <section class="card" aria-labelledby="cadastro-title">
+        <h2 id="cadastro-title">Cadastrar estudante</h2>
+        <form id="form-cadastro">
+          <div class="field">
+            <label for="matricula">Matrícula</label>
+            <input
+              id="matricula"
+              name="enrollment"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+              aria-describedby="matricula-ajuda"
+            />
+            <small id="matricula-ajuda">Informe os sete dígitos da matrícula</small>
+          </div>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="curso">Curso</label>
+            <select id="curso" name="course" required>
+              <option value="" selected disabled>—</option>
+              <option value="TADS">TADS - Tecnologia em Análise e Desenvolvimento de Sistemas</option>
+              <option value="REDES">REDES - Tecnologia em Redes de Computadores</option>
+            </select>
+          </div>
+          <button type="submit">Cadastrar estudante</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="estudantes-title">
+        <h2 id="estudantes-title">Estudantes cadastrados</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Matrícula</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Curso</th>
+              </tr>
+            </thead>
+            <tbody id="lista-estudantes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="consulta-title">
+        <h2 id="consulta-title">Consultar estudante</h2>
+        <form id="form-consulta">
+          <div class="field">
+            <label for="matricula-consulta">Matrícula</label>
+            <input
+              id="matricula-consulta"
+              name="enrollment"
+              type="text"
+              inputmode="numeric"
+              required
+            />
+          </div>
+          <button type="submit">Consultar</button>
+        </form>
+        <p id="resultado-consulta" class="result" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="historico-title">
+        <h2 id="historico-title">Alterar e desfazer nome</h2>
+        <form id="form-edicao-nome">
+          <div class="field">
+            <label for="matricula-edicao">Matrícula do estudante</label>
+            <input
+              id="matricula-edicao"
+              name="enrollment"
+              type="text"
+              inputmode="numeric"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="novo-nome">Novo nome</label>
+            <input id="novo-nome" name="name" type="text" required />
+          </div>
+          <div class="actions">
+            <button type="submit">Salvar nome</button>
+            <button id="botao-desfazer" type="button" class="button-secondary">
+              Desfazer última alteração
+            </button>
+          </div>
+        </form>
+        <p id="resultado-historico" class="result" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="chamados-title">
+        <h2 id="chamados-title">Fila de chamados</h2>
+        <form id="form-chamado">
+          <div class="field">
+            <label for="id-chamado">Identificador do chamado</label>
+            <input id="id-chamado" name="id" type="text" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label for="descricao-chamado">Descrição</label>
+            <input id="descricao-chamado" name="description" type="text" required />
+          </div>
+          <div class="actions">
+            <button type="submit">Adicionar à fila</button>
+            <button id="botao-atender" type="button" class="button-secondary">
+              Atender próximo
+            </button>
+          </div>
+        </form>
+        <p id="resultado-chamado" class="result" aria-live="polite"></p>
+        <h3>Chamados aguardando atendimento</h3>
+        <ul id="lista-chamados"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="contagem-title">
+        <h2 id="contagem-title">Contar estudantes por curso</h2>
+        <form id="form-contagem">
+          <div class="field">
+            <label for="curso-contagem">Curso</label>
+            <select id="curso-contagem" name="course" required>
+              <option value="" selected disabled>—</option>
+              <option value="TADS">TADS - Tecnologia em Análise e Desenvolvimento de Sistemas</option>
+              <option value="REDES">REDES - Tecnologia em Redes de Computadores</option>
+            </select>
+          </div>
+          <button type="submit">Consultar total</button>
+        </form>
+        <p id="resultado-contagem" class="result" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="rota-title">
+        <h2 id="rota-title">Consultar rota entre setores</h2>
+        <p>
+          Setores disponíveis: PORTARIA, PÁTIO, DIATINF, LABORATÓRIOS,
+          BIBLIOTECA, REFEITÓRIO e SETOR_ISOLADO.
+        </p>
+        <form id="form-rota">
+          <div class="field">
+            <label for="origem">Origem</label>
+            <select id="origem" name="origin" required>
+              <option value="" selected disabled>—</option>
+              <option value="PORTARIA">PORTARIA</option>
+              <option value="PÁTIO">PÁTIO</option>
+              <option value="DIATINF">DIATINF</option>
+              <option value="LABORATÓRIOS">LABORATÓRIOS</option>
+              <option value="BIBLIOTECA">BIBLIOTECA</option>
+              <option value="REFEITÓRIO">REFEITÓRIO</option>
+              <option value="SETOR_ISOLADO">SETOR_ISOLADO</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="destino">Destino</label>
+            <select id="destino" name="destination" required>
+              <option value="" selected disabled>—</option>
+              <option value="PORTARIA">PORTARIA</option>
+              <option value="PÁTIO">PÁTIO</option>
+              <option value="DIATINF">DIATINF</option>
+              <option value="LABORATÓRIOS">LABORATÓRIOS</option>
+              <option value="BIBLIOTECA">BIBLIOTECA</option>
+              <option value="REFEITÓRIO">REFEITÓRIO</option>
+              <option value="SETOR_ISOLADO">SETOR_ISOLADO</option>
+            </select>
+          </div>
+          <button type="submit">Buscar rota mínima</button>
+        </form>
+        <p id="resultado-rota" class="result" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./js/ui/portal.js"></script>
+  </body>
+</html>
