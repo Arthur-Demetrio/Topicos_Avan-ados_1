@@ -1,0 +1,22 @@
+{
+  "name": "portal-academico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Protótipo didático do Portal Acadêmico (IFRN - DIATINF) em TypeScript",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "build:watch": "tsc -p tsconfig.build.json --watch",
+    "serve": "vite public --port 5173",
+    "start": "npm run build && npm run serve",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
